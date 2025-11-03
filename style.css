@@ -1,0 +1,338 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ffe5e5 0%, #ffc9c9 50%, #ff9999 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+header {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: #8b1a1a;
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.book-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(255, 100, 100, 0.15);
+    border: 2px solid #ffe0e0;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: row;
+    min-height: 200px;
+}
+
+.book-card-large {
+    width: calc(50% - 0.75rem);
+}
+
+.book-card-full {
+    width: 100%;
+    min-height: 150px;
+}
+
+.book-card-full .book-image {
+    width: 180px;
+    padding: 1rem;
+}
+
+.book-card-full .book-cover {
+    width: 130px;
+    height: 160px;
+}
+
+.book-card-full .book-content {
+    padding: 1rem 1.5rem;
+}
+
+.book-card-full .book-content h2 {
+    font-size: 1.4rem;
+}
+
+.book-card-full .book-meta {
+    gap: 0.4rem;
+}
+
+.book-card-full .genre,
+.book-card-full .author,
+.book-card-full .rating,
+.book-card-full .year {
+    padding: 0.25rem 0.7rem;
+    font-size: 0.75rem;
+}
+
+.book-card-full .description {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 100, 100, 0.25);
+    border-color: #ffb3b3;
+}
+
+.book-image {
+    flex-shrink: 0;
+    width: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #fff5f5 0%, #ffe5e5 100%);
+}
+
+.book-cover {
+    width: 140px;
+    height: 200px;
+    border-radius: 8px;
+    box-shadow: 
+        0 8px 20px rgba(0, 0, 0, 0.3),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.2),
+        5px 0 10px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease;
+}
+
+.book-cover::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.1) 0%, transparent 10%, transparent 90%, rgba(0, 0, 0, 0.2) 100%),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.2) 0%, transparent 50%, rgba(0, 0, 0, 0.1) 100%);
+    border-radius: 8px;
+    pointer-events: none;
+}
+
+.book-cover::after {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 5px;
+    bottom: 5px;
+    width: 5px;
+    background: linear-gradient(to bottom, 
+        rgba(0, 0, 0, 0.3) 0%, 
+        rgba(0, 0, 0, 0.1) 50%, 
+        rgba(0, 0, 0, 0.3) 100%);
+    border-radius: 2px 0 0 2px;
+}
+
+.book-card:hover .book-cover {
+    transform: rotateY(-5deg);
+}
+
+.book-title-cover {
+    position: relative;
+    z-index: 1;
+    color: white;
+    font-size: 1.3rem;
+    font-weight: 900;
+    text-align: center;
+    text-shadow: 
+        2px 2px 4px rgba(0, 0, 0, 0.5),
+        0 0 10px rgba(0, 0, 0, 0.3);
+    line-height: 1.3;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.book-content {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    flex: 1;
+    justify-content: center;
+}
+
+.book-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.book-content h2 {
+    font-size: 1.8rem;
+    color: #8b1a1a;
+    margin: 0;
+    line-height: 1.2;
+}
+
+.book-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.genre, .author, .rating, .year {
+    padding: 0.35rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.rating {
+    background: rgba(255, 107, 107, 0.3);
+    color: #8b1a1a;
+    font-weight: 700;
+}
+
+/* Rating Colors 1-10 - Menggunakan Opacity Merah-Pink */
+.rating-1 {
+    background: rgba(255, 107, 107, 0.2);
+    color: #d63031;
+}
+
+.rating-2 {
+    background: rgba(255, 107, 107, 0.3);
+    color: #d63031;
+}
+
+.rating-3 {
+    background: rgba(255, 107, 107, 0.4);
+    color: #c92a2a;
+}
+
+.rating-4 {
+    background: rgba(255, 107, 107, 0.5);
+    color: #c92a2a;
+}
+
+.rating-5 {
+    background: rgba(255, 107, 107, 0.6);
+    color: #a61e1e;
+}
+
+.rating-6 {
+    background: rgba(255, 107, 107, 0.7);
+    color: #8b1a1a;
+}
+
+.rating-7 {
+    background: rgba(255, 107, 107, 0.8);
+    color: white;
+}
+
+.rating-8 {
+    background: rgba(255, 107, 107, 0.9);
+    color: white;
+}
+
+.rating-9 {
+    background: rgba(255, 107, 107, 0.95);
+    color: white;
+}
+
+.rating-10 {
+    background: #ff6b6b;
+    color: white;
+}
+
+.genre {
+    background: #ff9999;
+    color: #8b1a1a;
+}
+
+.year {
+    background: #ffe5e5;
+    color: #a02020;
+}
+
+.author {
+    background: #ffcccc;
+    color: #8b1a1a;
+}
+
+.description {
+    color: #4b5563;
+    line-height: 1.7;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    color: #8b1a1a;
+    background: rgba(255, 255, 255, 0.8);
+    margin-top: 2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .container {
+        padding: 1rem;
+    }
+
+    .book-card {
+        flex-direction: column;
+        min-height: auto;
+    }
+
+    .book-card-large {
+        width: 100%;
+    }
+
+    .book-image {
+        width: 100%;
+        padding: 2rem;
+    }
+
+    .book-cover {
+        width: 160px;
+        height: 220px;
+    }
+
+    .book-content h2 {
+        font-size: 1.5rem;
+    }
+}
